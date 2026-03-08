@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NoStackApps - Build Real Apps Without Infrastructure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-navy-950 text-gray-300 min-h-screen antialiased">
+    <script>
+      (function(){var p=localStorage.getItem('ns-theme')||'auto';
+      if(p==='auto'){var h=new Date().getHours();p=(h>=19||h<7)?'dark':'light'}
+      if(p==='dark')document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark')})();
+    </script>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "flowbite";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-navy-950: #0A0F1C;
+  --color-navy-900: #0F172A;
+  --color-navy-800: #1E293B;
+  --color-navy-700: #334155;
+  --color-navy-600: #475569;
+  --color-accent-600: #16A34A;
+  --color-accent-500: #22C55E;
+  --color-accent-400: #4ADE80;
+}
+
+/* ========== Light Mode Overrides ========== */
+html:not(.dark) {
+  --color-navy-950: #f0fdf4;
+  --color-navy-900: #ffffff;
+  --color-navy-800: #f0f9f4;
+  --color-navy-700: #d1e7dd;
+  --color-navy-600: #6b7280;
+  color-scheme: light;
+}
+
+/* Light mode: body bg + text */
+html:not(.dark) body {
+  background: var(--color-navy-950);
+  color: #1f2937;
+}
+
+/* Light mode: headings & white text → dark */
+html:not(.dark) .text-white {
+  color: #111827;
+}
+
+/* Light mode: gray text adjustments */
+html:not(.dark) .text-gray-300 {
+  color: #4b5563;
+}
+html:not(.dark) .text-gray-400 {
+  color: #6b7280;
+}
+html:not(.dark) .text-gray-500 {
+  color: #9ca3af;
+}
+html:not(.dark) .text-gray-600 {
+  color: #9ca3af;
+}
+
+/* Light mode: inputs & form elements */
+html:not(.dark) .bg-navy-800 input,
+html:not(.dark) .bg-navy-800 textarea,
+html:not(.dark) input.bg-navy-800,
+html:not(.dark) textarea.bg-navy-800 {
+  background: #f9fafb;
+  border-color: #d1e7dd;
+  color: #1f2937;
+}
+html:not(.dark) .placeholder-gray-500::placeholder {
+  color: #9ca3af;
+}
+
+/* Light mode: navbar */
+html:not(.dark) nav {
+  background: rgba(240, 253, 244, 0.92);
+  border-color: #d1e7dd;
+}
+
+/* Light mode: green button text stays dark */
+html:not(.dark) .text-navy-950 {
+  color: #052e16;
+}
+
+/* Light mode: card hover shadow */
+html:not(.dark) .card-hover:hover {
+  box-shadow: 0 12px 40px rgba(34, 197, 94, 0.1);
+}
+
+/* Light mode: green accents stay vibrant but slightly deeper */
+html:not(.dark) .text-green-400 {
+  color: #16a34a;
+}
+html:not(.dark) .text-green-300 {
+  color: #22c55e;
+}
+
+/* Light mode: hover states */
+html:not(.dark) .hover\:text-white:hover {
+  color: #111827;
+}
+html:not(.dark) .hover\:text-gray-300:hover {
+  color: #374151;
+}
+html:not(.dark) .hover\:bg-white\/5:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+html:not(.dark) .hover\:bg-navy-800 {
+  --tw-bg-opacity: 1;
+}
+html:not(.dark) .hover\:bg-navy-800:hover {
+  background: #e5e7eb;
+}
+
+/* Theme transition */
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+html body,
+html nav {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ========== Shared Styles ========== */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent-500), var(--color-accent-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(34, 197, 94, 0.06);
+}
+
+.tag-pill {
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--color-accent-400);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+html:not(.dark) .tag-pill {
+  background: rgba(22, 163, 74, 0.08);
+  color: #15803d;
+  border-color: rgba(22, 163, 74, 0.25);
+}
+
+.hero-glow {
+  position: relative;
+  overflow: hidden;
+}
+.hero-glow::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(34,197,94,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+html:not(.dark) .hero-glow::before {
+  background: radial-gradient(circle, rgba(34,197,94,0.12) 0%, transparent 70%);
+}
